@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indian Railways Loco Decoder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Indian Railways Loco Decoder</h1>
+      <p class="subtitle">Live Database • All-India (Google Sheets Sync)</p>
+    </div>
+
+    <div class="mode-toggle">
+      <button id="btn-passenger" class="active">Passenger Mode</button>
+      <button id="btn-railfan">Railfan Pro</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Controls -->
+    <section class="controls">
+      <input type="text" id="search-input"
+        placeholder="Search loco no. (e.g. 30047), shed (BRCE), or class (WAP-5)..." />
+
+      <div class="filter-pills">
+        <button class="zone-btn active" data-zone="ALL">All Zones</button>
+        <button class="zone-btn" data-zone="CR">CR</button>
+        <button class="zone-btn" data-zone="WR">WR</button>
+      </div>
+    </section>
+
+    <!-- Status -->
+    <div id="status-bar">Loading live data from Google Sheets...</div>
+
+    <!-- Sheds Section -->
+    <section class="section">
+      <h2>Loco Sheds (<span id="shed-count">0</span>)</h2>
+      <div id="shed-grid" class="grid"></div>
+    </section>
+
+    <!-- Specific Locos Section -->
+    <section class="section">
+      <h2>Notable Locomotives (<span id="loco-count">0</span>)</h2>
+      <div id="loco-grid" class="grid"></div>
+    </section>
+    <footer class="site-footer">
+      <p>Indian Railways Loco Decoder • Live sync via Google Sheets • All 17 Zones (85 Sheds)</p>
+      <p class="footer-note">Built by Sanchit • Updated December 2026</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+  <footer class="support-footer">
+    <div class="support-box">
+      <div class="support-signal">
+        <span class="signal-dot green"></span>
+        <strong>Ad-Free • Built for Railfans</strong>
+      </div>
+      <p class="support-text">
+        No pop-ups, no ads, ever. If this decoder helped you ID a loco on the platform, help keep the server &amp; data
+        fresh—fuel a chai for the track ahead.
+      </p>
+      <div class="support-actions">
+        <button id="btn-copy-upi" class="support-btn" type="button">
+          ☕ Fuel a Chai (Copy UPI)
+        </button>
+        <!-- Replace yourname@upi with your real UPI ID inside app.js -->
+      </div>
+    </div>
+    <p class="footer-credit">
+      Indian Railways Loco Decoder • All 17 Zones Live Sync
+    </p>
+  </footer>
+  <button id="fab-upi" class="fab-upi" type="button" title="Keep it ad-free • Copy UPI">
+    <span class="signal-dot green"></span>
+    <span>☕ Fuel a Chai</span>
+  </button>
+</body>
+
+</html>
