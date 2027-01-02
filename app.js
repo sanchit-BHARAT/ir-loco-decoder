@@ -340,6 +340,7 @@ function render() {
         const textMatch = `${sp.roadNo} ${sp.shedCode} ${sp.locoClass} ${sp.manufacturer} ${sp.status} ${sp.specialTitle} ${sp.note} ${sp.transferHistory} ${sp.incidentTag}`
             .toLowerCase()
             .includes(query);
+        if (showSpottedOnly && !spottedLocos.has(sp.roadNo)) return false;
         return matchZone && textMatch;
     });
 
@@ -459,3 +460,32 @@ const UPI_ID = "sanchitair1@okaxis"; // Keep your real UPI ID here
         });
     });
 });
+// --- Spotted Only Filter & Export Log ---
+let showSpottedOnly = false;
+
+const spottedOnlyBtn = document.getElementById("btn-spotted-only");
+if (spottedOnlyBtn) {
+    spottedOnlyBtn.addEventListener("click", () => {
+        showSpottedOnly = !showSpottedOnly;
+        spottedOnlyBtn.classList.toggle("active", showSpottedOnly);
+        spottedOnlyBtn.textContent = showSpottedOnly ? "★ Showing Spotted Only" : "★ Show Spotted Only";
+        render();
+    });
+}
+
+const exportLogBtn = document.getElementById("btn-export-log");
+if (exportLogBtn) {
+    exportLogBtn.addEventListener("click", () => {
+        const list = [...spottedLocos].sort();
+        if (list.length === 0) {
+            exportLogBtn.textContent = "No locos spotted yet";
+            setTimeout(() => (exportLogBtn.textContent = "📋 Copy My Log"), 2000);
+            return;
+        }
+        const text = `My Indian Railways Spotted Log (${list.length}):\n${list.join(", ")}`;
+        navigator.clipboard.writeText(text).then(() => {
+            exportLogBtn.textContent = `✓ Copied ${list.length} locos`;
+            setTimeout(() => (exportLogBtn.textContent = "📋 Copy My Log"), 2500);
+        });
+    });
+}
