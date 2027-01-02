@@ -18,6 +18,6 @@ An ad-free, mobile-friendly Progressive Web App (PWA) for Indian Railways railfa
 - Hosted on GitHub Pages
 
 ## 🤝 Contributing / Spot a Transfer?
-Spotted a locomotive transfer or missing entry? Submit an update here: *(Apna Google Form link yahan paste kar dena)*
+Spotted a locomotive transfer or missing entry? Submit an update here: *(https://docs.google.com/forms/d/e/1FAIpQLSfeIPv4rC3sbCmCL1a7PyRte9cNgRDiAshRf5vxoRKU8_Iuxw/viewform?usp=publish-editor)*
 
 Built with pride for the Indian Railways railfan community 🇮🇳
