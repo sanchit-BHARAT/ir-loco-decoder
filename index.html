@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Indian Railways Loco Decoder</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b1220">
 </head>
 
 <body>
@@ -80,6 +82,11 @@
     <span class="signal-dot green"></span>
     <span>☕ Fuel a Chai</span>
   </button>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
+    }
+  </script>
 </body>
 
 </html>
